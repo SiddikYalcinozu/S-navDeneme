@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Hoş Geldiniz";
+}
+
+<div class="text-center py-5">
+    <div class="display-4 fw-bold mb-3">Sistem Hazır, Kanka! 🚀</div>
+    <p class="lead text-muted mb-5">Bilgisayar envanterini yönetmek için sol menüyü kullanabilirsin.</p>
+
+    <div class="row g-4 text-start">
+        <div class="col-md-4">
+            <div class="card border-0 bg-primary text-white h-100 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-list-check fs-1"></i>
+                    <h5 class="card-title mt-3">Envanteri Gör</h5>
+                    <p class="card-text small">Kayıtlı tüm bilgisayarları listele ve yönet.</p>
+                    <a asp-controller="Bilgisayar" asp-action="Index" class="btn btn-light btn-sm mt-2">Listeye Git</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 bg-success text-white h-100 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-plus-lg fs-1"></i>
+                    <h5 class="card-title mt-3">Hızlı Ekle</h5>
+                    <p class="card-text small">Sisteme anında yeni bir donanım kaydet.</p>
+                    <a asp-controller="Bilgisayar" asp-action="Create" class="btn btn-light btn-sm mt-2">Ekleme Ekranı</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 bg-dark text-white h-100 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-database-check fs-1"></i>
+                    <h5 class="card-title mt-3">Veritabanı Durumu</h5>
+                    <p class="card-text small">SQLite bağlantısı aktif ve veriler güvende.</p>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+</div>

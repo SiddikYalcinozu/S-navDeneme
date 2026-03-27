@@ -1,0 +1,96 @@
+@model Bilgisayar
+
+<div class="container mt-4">
+    <h4>Yeni Bilgisayar Ekle</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-6 shadow-sm p-4 bg-light rounded">
+            <div id="formMesaj" class="alert d-none" role="alert"></div>
+            <form id="bilgisayarCreateForm">
+                <div class="mb-3">
+                    <label class="form-label">Bilgisayar Adı</label>
+                    <input asp-for="Ad" id="Ad" class="form-control" placeholder="Örn: Gaming PC" required />
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">RAM (GB)</label>
+                        <input asp-for="Ram" id="Ram" type="number" class="form-control" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Fiyat</label>
+                        <input asp-for="Fiyat" id="Fiyat" type="number" step="0.01" class="form-control" required />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">İşlemci (CPU)</label>
+                    <input asp-for="Cpu" id="Cpu" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Ekran Kartı (GPU)</label>
+                    <input asp-for="Gpu" id="Gpu" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Disk Kapasitesi</label>
+                    <input asp-for="Disk" id="Disk" type="number" class="form-control" placeholder="Örn: 512" required />
+                </div>
+                <div class="mt-4">
+                    <button type="submit" id="kaydetBtn" class="btn btn-success">Kaydet</button>
+                    <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById("bilgisayarCreateForm");
+    const mesaj = document.getElementById("formMesaj");
+    const kaydetBtn = document.getElementById("kaydetBtn");
+
+    function mesajGoster(text, tip) {
+        mesaj.textContent = text;
+        mesaj.className = `alert alert-${tip}`;
+    }
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const bilgisayar = {
+            ad: document.getElementById("Ad").value.trim(),
+            ram: Number(document.getElementById("Ram").value),
+            fiyat: Number(document.getElementById("Fiyat").value),
+            cpu: document.getElementById("Cpu").value.trim(),
+            gpu: document.getElementById("Gpu").value.trim(),
+            disk: Number(document.getElementById("Disk").value)
+        };
+
+        kaydetBtn.disabled = true;
+        mesajGoster("Kayıt gönderiliyor...", "info");
+
+        try {
+            const response = await fetch("/api/bilgisayar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(bilgisayar)
+            });
+
+            if (!response.ok) {
+                const hata = await response.text();
+                throw new Error(hata || "Kayıt sırasında bir hata oluştu.");
+            }
+
+            mesajGoster("Bilgisayar başarıyla eklendi. Listeye yönlendiriliyorsunuz...", "success");
+            form.reset();
+
+            setTimeout(() => {
+                window.location.href = "@Url.Action("Index", "Bilgisayar")";
+            }, 800);
+        } catch (error) {
+            mesajGoster(error.message || "API isteği başarısız oldu.", "danger");
+        } finally {
+            kaydetBtn.disabled = false;
+        }
+    });
+</script>
